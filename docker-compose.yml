@@ -1,0 +1,28 @@
+services:
+  ai_postgres:
+    networks:
+      - tictactoe-network
+    image: postgres:17.6-alpine
+    ports:
+      - "5555:5432"
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: tictactoe_ai
+    volumes:
+      - ./infrastructure/postgresql/data:/var/lib/postgresql/data
+      - ./infrastructure/init-scripts/sql:/docker-entrypoint-initdb.d
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin-tictactoe
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: "admin@example.com"
+      PGADMIN_DEFAULT_PASSWORD: "admin123"
+    ports:
+      - "8081:80"           # http://localhost:8081
+    networks:
+      - tictactoe-network
+networks:
+  tictactoe-network:
+    external: true
