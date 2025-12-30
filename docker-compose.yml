@@ -1,28 +1,15 @@
+version: '3.8'
+name: ai-mcts-system
+
 services:
-  ai_postgres:
-    networks:
-      - tictactoe-network
-    image: postgres:17.6-alpine
+  ai-service:
+    container_name: ai-service
+    build: .
     ports:
-      - "5555:5432"
-    environment:
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: tictactoe_ai
-    volumes:
-      - ./infrastructure/postgresql/data:/var/lib/postgresql/data
-      - ./infrastructure/init-scripts/sql:/docker-entrypoint-initdb.d
-  pgadmin:
-    image: dpage/pgadmin4
-    container_name: pgadmin-tictactoe
-    restart: always
-    environment:
-      PGADMIN_DEFAULT_EMAIL: "admin@example.com"
-      PGADMIN_DEFAULT_PASSWORD: "admin123"
-    ports:
-      - "8081:80"           # http://localhost:8081
+      - "8080:8080"
     networks:
-      - tictactoe-network
+      - tictactoe-shared-net
+
 networks:
-  tictactoe-network:
+  tictactoe-shared-net:
     external: true

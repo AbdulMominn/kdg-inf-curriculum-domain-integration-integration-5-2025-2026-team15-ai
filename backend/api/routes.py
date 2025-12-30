@@ -12,3 +12,11 @@ def move(req: AIMoveRequest):
     sims = _SKILL_TO_SIMS.get(req.skill.lower(), 1000)
     (r, c), stats = mcts_search(req.board, req.mark, simulations=sims)
     return AIMoveResponse(row=r, col=c, stats=stats)
+
+@router.get("/health")
+def health_check():
+    """
+    Returns a simple status to indicate the service is running.
+    This is the endpoint your data collection script is checking.
+    """
+    return {"status": "ok"}
